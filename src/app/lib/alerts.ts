@@ -4,6 +4,7 @@ import type { SyncRun } from "./sync-state";
 type SendAlertArgs = {
   subject: string;
   body: string;
+  recipients?: string[];
 };
 
 export type MissingBarcodeAlertArgs = {
@@ -22,6 +23,10 @@ export const ALERT_EMAIL_RECIPIENTS = [
   ALERT_EMAIL_RECIPIENT,
   "sergei.vasilev@alqithara.ae",
   "aigerim.alekova@alqithara.ae",
+];
+export const MISSING_BARCODE_ALERT_RECIPIENTS = [
+  ...ALERT_EMAIL_RECIPIENTS,
+  "tamara.k@alqithara.ae",
 ];
 const MISSING_BARCODE_ALERT_SAMPLE_LIMIT = 25;
 
@@ -46,13 +51,14 @@ function getResendConfig(): {
 export async function sendAlert({
   subject,
   body,
+  recipients: recipientsOverride,
 }: SendAlertArgs): Promise<void> {
   try {
     const { apiKey, from, recipients } = getResendConfig();
     const resend = new Resend(apiKey);
     await resend.emails.send({
       from,
-      to: recipients,
+      to: recipientsOverride ?? recipients,
       subject,
       text: body,
     });
@@ -102,7 +108,11 @@ export async function sendMissingBarcodeAlert({
     .filter((line): line is string => line !== null)
     .join("\n");
 
-  await sendAlert({ subject, body });
+  await sendAlert({
+    subject,
+    body,
+    recipients: MISSING_BARCODE_ALERT_RECIPIENTS,
+  });
 }
 
 export async function sendSafetyFloorAlert({

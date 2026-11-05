@@ -167,6 +167,50 @@ Like the pre-flight audit, `--target` is required so the wrong shop is never
 read by accident. Products with more than 100 variants are still listed; only
 their `skus`/`barcodes` columns truncate, and the script warns when that happens.
 
+## Instashop new-item images
+
+When a "New items to Instashop DD.MM.xlsx" sheet arrives, Instashop needs one
+photo per item as a zip. Their requirements
+(`reports/WhatsApp Image 2026-10-20 at 16.01.15.jpeg`):
+
+1. white background
+2. at least 1500×1500px
+3. file named by barcode
+4. items in boxes: first image angled like Instashop's sample
+5. sent via WeTransfer or as a zip
+
+Drop the sheet into `reports/` (git-ignored) and run:
+
+```bash
+# one-time setup (Python 3 + Pillow/openpyxl)
+python3 -m venv .venv-images && .venv-images/bin/pip install openpyxl pillow
+
+.venv-images/bin/python scripts/instashop-images.py \
+  "reports/New items to Instashop 04.11.xlsx" --date 2026-11-04
+```
+
+For every row with a photo URL (the Shopify CDN link), the script downloads the
+photo, centres it on a white square, resizes it to 1500×1500, and saves it as
+`<barcode>.jpg`. Column order differs between sheets, so the script takes the
+all-digit cell as the barcode and the longest other text as the name. It writes:
+
+- `reports/Instashop-images-<date>.zip` — flat zip of `<barcode>.jpg` files; **send this**
+- `reports/Instashop-images-<date>/` — the same images, unzipped
+- `reports/Instashop-images-<date>-review/` — `contact.jpg` (thumbnail grid) and
+  `sources.json` (row, barcode, name, URL, original size); not for Instashop
+
+`--date` defaults to today. The script exits non-zero and lists any rows whose
+download failed. It also flags images whose corners aren't white.
+
+Manual checks before sending:
+
+- Open `contact.jpg` and make sure each photo matches its product name (weight,
+  flavour, pack size).
+- Boxed items: check that the first image shows the box angled like
+  Instashop's sample (rule 4). The script can't check this.
+- Weighed items have short internal codes (e.g. `895`, `2018999`) rather than
+  EAN barcodes. That has been accepted so far.
+
 ## Operations
 
 The manual trigger endpoint accepts any combination of modes:

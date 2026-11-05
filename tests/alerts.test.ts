@@ -4,6 +4,7 @@ import {
   ALERT_EMAIL_FROM,
   ALERT_EMAIL_RECIPIENT,
   ALERT_EMAIL_RECIPIENTS,
+  MISSING_BARCODE_ALERT_RECIPIENTS,
   sendAlert,
   sendMissingBarcodeAlert,
 } from "../src/app/lib/alerts";
@@ -21,6 +22,11 @@ test("alert emails use the hardcoded Resend sender and recipient", () => {
   assert.deepEqual(ALERT_EMAIL_RECIPIENTS, [
     "chepiga.lev@gmail.com",
     "sergei.vasilev@alqithara.ae",
+    "aigerim.alekova@alqithara.ae",
+  ]);
+  assert.deepEqual(MISSING_BARCODE_ALERT_RECIPIENTS, [
+    ...ALERT_EMAIL_RECIPIENTS,
+    "tamara.k@alqithara.ae",
   ]);
 });
 
@@ -84,7 +90,7 @@ test("unknown barcode alert sends one aggregated Resend email", async () => {
     email?.subject,
     "[1c-integration] 1C webhook unknown Shopify barcodes (2)",
   );
-  assert.deepEqual(email?.to, ALERT_EMAIL_RECIPIENTS);
+  assert.deepEqual(email?.to, MISSING_BARCODE_ALERT_RECIPIENTS);
   assert.match(String(email?.text), /UNKNOWN-1/);
   assert.match(String(email?.text), /UNKNOWN-2/);
 });
