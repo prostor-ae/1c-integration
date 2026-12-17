@@ -120,7 +120,9 @@ async function main() {
     console.log(`  ${v.productHandle} | ${v.variantId}`);
   }
   if (blank.length > 100) {
-    console.log(`  ... (${blank.length - 100} more not shown)`);
+    console.log(
+      `  ... (${blank.length - 100} more not shown, see full list in Shopify admin)`,
+    );
   }
   console.log("");
 
