@@ -267,19 +267,19 @@ function getOneCEndpoints(): Record<OneCSource, string> {
   return {
     prices:
       process.env.ONE_C_PRICES_URL ||
-      "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabasePrices",
+      "https://3.111.120.36/tst/hs/Integration/ProstorDatabasePrices",
     discounts:
       process.env.ONE_C_DISCOUNTS_URL ||
-      "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabaseDiscounts",
+      "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseDiscounts",
     stock:
       process.env.ONE_C_STOCK_URL ||
-      "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabaseStockBalances",
+      "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseStockBalances",
     alqitharaCosts:
       process.env.ONE_C_URL_1 ||
-      "https://crm.prostor.ae/prostor/hs/Integration/AlqitharaDatabaseCosts",
+      "https://3.111.120.36/prostor/hs/Integration/AlqitharaDatabaseCosts",
     localCosts:
       process.env.ONE_C_URL_2 ||
-      "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabaseLocalCosts",
+      "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseLocalCosts",
   };
 }
 

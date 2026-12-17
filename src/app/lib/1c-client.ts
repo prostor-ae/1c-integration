@@ -1,19 +1,19 @@
 const ONE_C_URL_1 =
   process.env.ONE_C_URL_1 ||
-  "https://crm.prostor.ae/prostor/hs/Integration/AlqitharaDatabaseCosts";
+  "https://3.111.120.36/prostor/hs/Integration/AlqitharaDatabaseCosts";
 const ONE_C_URL_2 =
   process.env.ONE_C_URL_2 ||
-  "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabaseLocalCosts";
+  "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseLocalCosts";
 
 const ONE_C_PRICES_URL =
   process.env.ONE_C_PRICES_URL ||
-  "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabasePrices";
+  "https://3.111.120.36/tst/hs/Integration/ProstorDatabasePrices";
 const ONE_C_DISCOUNTS_URL =
   process.env.ONE_C_DISCOUNTS_URL ||
-  "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabaseDiscounts";
+  "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseDiscounts";
 const ONE_C_STOCK_URL =
   process.env.ONE_C_STOCK_URL ||
-  "https://crm.prostor.ae/tst/hs/Integration/ProstorDatabaseStockBalances";
+  "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseStockBalances";
 
 type OneCSource =
   | "Prices"
@@ -76,21 +76,27 @@ async function fetch1cData(
   return data.Items || {};
 }
 
-export async function fetch1cPrices(signal?: AbortSignal): Promise<Record<string, number>> {
+export async function fetch1cPrices(
+  signal?: AbortSignal,
+): Promise<Record<string, number>> {
   console.log("Fetching prices from 1c...");
   const items = await fetch1cData(ONE_C_PRICES_URL, "Prices", signal);
   console.log(`Fetched ${Object.keys(items).length} prices.`);
   return items;
 }
 
-export async function fetch1cDiscounts(signal?: AbortSignal): Promise<Record<string, number>> {
+export async function fetch1cDiscounts(
+  signal?: AbortSignal,
+): Promise<Record<string, number>> {
   console.log("Fetching discounts from 1c...");
   const items = await fetch1cData(ONE_C_DISCOUNTS_URL, "Discounts", signal);
   console.log(`Fetched ${Object.keys(items).length} discounts.`);
   return items;
 }
 
-export async function fetch1cStock(signal?: AbortSignal): Promise<Record<string, number>> {
+export async function fetch1cStock(
+  signal?: AbortSignal,
+): Promise<Record<string, number>> {
   console.log("Fetching stock from 1c...");
   const items = await fetch1cData(ONE_C_STOCK_URL, "Stock", signal);
   console.log(`Fetched ${Object.keys(items).length} stock balances.`);
