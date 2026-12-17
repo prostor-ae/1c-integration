@@ -34,7 +34,7 @@
 //   --header 'authorization: Basic RXhjaGFuZ2U6MDIxMTIwMjU='
 
 // cant be triggered by cron or webhook, only manual request to the system protected by api key
-// 3.111.120.36/prostor/hs/Integration/AlqitharaDatabaseCosts
+// 3.111.120.36/altkitara/hs/Integration/AlqitharaDatabaseCosts
 // returns list of some products 1c and its cost
 // response structure is:
 // {

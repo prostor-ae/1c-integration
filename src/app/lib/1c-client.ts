@@ -1,6 +1,6 @@
 const ONE_C_URL_1 =
   process.env.ONE_C_URL_1 ||
-  "https://3.111.120.36/prostor/hs/Integration/AlqitharaDatabaseCosts";
+  "https://3.111.120.36/altkitara/hs/Integration/AlqitharaDatabaseCosts";
 const ONE_C_URL_2 =
   process.env.ONE_C_URL_2 ||
   "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseLocalCosts";

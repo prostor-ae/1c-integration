@@ -276,7 +276,7 @@ function getOneCEndpoints(): Record<OneCSource, string> {
       "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseStockBalances",
     alqitharaCosts:
       process.env.ONE_C_URL_1 ||
-      "https://3.111.120.36/prostor/hs/Integration/AlqitharaDatabaseCosts",
+      "https://3.111.120.36/altkitara/hs/Integration/AlqitharaDatabaseCosts",
     localCosts:
       process.env.ONE_C_URL_2 ||
       "https://3.111.120.36/tst/hs/Integration/ProstorDatabaseLocalCosts",
